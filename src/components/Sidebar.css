@@ -1,0 +1,23 @@
+.sidebar{
+    width: 230px;
+    background-color: white;
+    height: calc(100vh - 70px);
+    padding: 20px;
+}
+.sidebar ul{
+    list-style: none;
+}
+
+.sidebar li{
+    padding: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.sidebar li:first-child{
+    background-color: blue;
+    color: white;
+}
+
+
