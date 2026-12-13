@@ -1,10 +1,31 @@
 import "./Dashboard.css"
 import EmployeeCard from "../components/Employee-card";
-import { useState } from "react";
 
-function Dashboard(){
+function Dashboard({ employees }){
 
-    const [count, setCount] = useState(25);
+    const totalEmployees = employees.length;
+
+    const activeEmployees = employees.filter(
+    (employee) => employee.status === "Active"
+    ).length;
+
+    const inactiveEmployees = employees.filter(
+        (employee) => employee.status === "Inactive"
+    ).length;
+
+    const today = new Date();
+
+    const thirtyDaysAgo = new Date();
+    thirtyDaysAgo.setDate(today.getDate() - 30);
+
+    const newEmployees = employees.filter((employee) => {
+        if (!employee.joiningDate) return false;
+
+        const joiningDate = new Date(employee.joiningDate);
+
+        return joiningDate >= thirtyDaysAgo &&
+            joiningDate <= today;
+    }).length;
 
     return(
         <div className="dashboard">
@@ -13,35 +34,25 @@ function Dashboard(){
 
            <EmployeeCard
            title = "Total Employees"
-           count = {count}
+           count = {totalEmployees}
            />
 
            <EmployeeCard 
            title = "Active Employees"
-           count = {20}
+           count = {activeEmployees}
            />
 
            <EmployeeCard 
            title = "Inactive Employees"
-           count = {5}
+           count = {inactiveEmployees}
            />
 
            <EmployeeCard 
            title = "New Employees"
-           count = {8}
+           count = {newEmployees}
            />
 
            </div>
-        <button className="btn1" onClick={() => setCount(prevcount => prevcount + 1)}>
-            Add Employee
-            </button>
-
-        <button className="btn1"
-        onClick={() => setCount(prevCount => Math.max(0, prevCount - 1))}
-        >
-        Remove Employee
-        </button>
-
         </div>
     );
 }
